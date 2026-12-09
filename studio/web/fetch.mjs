@@ -1,6 +1,6 @@
 // Fetch one file through a real browser and save it: node fetch.mjs <page url> <file url> <dest>
-// Used by scripts/gs_photo.py when a site refuses scripted downloads (upload.wikimedia.org answered 429 to every
-// scripted request for over 1.5 hours during b02, 2026-11-17). The page is opened first so the file request comes
+// Used by scripts/gs_photo.py when a site refuses scripted downloads (upload.wikimedia.org has answered 429 to
+// every scripted request for over an hour at a time). The page is opened first so the file request comes
 // from that site's own page.
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
