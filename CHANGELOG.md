@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.3 (2026-12-09)
+- Scripts no longer crash when their output is piped on a console that is not UTF-8 (a Japanese or Western Windows
+  code page printing Chinese or "≈"): `gs_env.py` sets piped output to UTF-8.
+- With `[music] mode = "score"`, a piece with no `SCORE`, no `TRACKS` and no `MUSIC` line in its edl.py is silent,
+  as the template says. It used to get the mood loops and stings. Write `MUSIC = True` in edl.py to keep them.
+- `backup_code.py` also copies `.yaml` / `.yml` files and the launchers `open-review-pages.bat` / `.command`.
+- Script rulebook: the "and then" test for the order of the chapters (the link between two chapters is "therefore"
+  or a real "but"), and a note to keep the doubt and the cost when the "how do we know" beat tells a discovery
+  story.
+
 ## 2.0.2 (2026-11-26)
 - A double-click launcher for the review page and the editing page: `open-review-pages.bat` (Windows) and
   `open-review-pages.command` (macOS, Linux) in the studio folder. It opens http://localhost:8770 in the browser and

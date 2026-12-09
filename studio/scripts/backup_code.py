@@ -2,8 +2,8 @@
 
     python backup_code.py
 The studio folder is not synced; this copies scripts/, templates/, requirements/, episodes/*/ and shorts/*/ (edl.py,
-edl_auto.py), web/kit/ (your house style, intro, drawing pieces) and web/ep/ (every piece's animation modules) plus
-studio.toml to [paths] backup (default <project>/studio-code-backup), so a new computer can be rebuilt from the
+edl_auto.py), web/kit/ (your house style, intro, drawing pieces) and web/ep/ (every piece's animation modules), the
+launchers in the studio folder (open-review-pages.bat / .command) plus studio.toml to [paths] backup (default <project>/studio-code-backup), so a new computer can be rebuilt from the
 project folder. Photos and other large files in web/ep/*/assets are not copied: keep their originals in the project.
 """
 import shutil
@@ -11,11 +11,19 @@ import shutil
 import gs_env
 
 DEST = gs_env.Path(gs_env.cfg("paths", "backup", "") or gs_env.PROJECT / "studio-code-backup")
-KEEP = (".py", ".md", ".ass", ".txt", ".js", ".mjs", ".json", ".css", ".toml")
+KEEP = (".py", ".md", ".ass", ".txt", ".js", ".mjs", ".json", ".css", ".toml", ".yaml", ".yml")
+LAUNCHERS = ("*.bat", "*.command")   # the double-click launchers in the studio folder (review and editing pages)
 
 
 def main():
     n = 0
+    for pattern in LAUNCHERS:
+        for p in gs_env.STUDIO.glob(pattern):
+            out = DEST / p.name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
+                shutil.copy2(p, out)
+                n += 1
     for sub in ["scripts", "templates", "requirements", "episodes", "shorts", "web/kit", "web/ep"]:
         root = gs_env.STUDIO / sub
         for p in root.rglob("*") if root.exists() else []:

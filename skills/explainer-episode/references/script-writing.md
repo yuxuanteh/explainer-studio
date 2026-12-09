@@ -48,8 +48,8 @@ Length follows the director's measured pace (`[language] pace` in studio.toml). 
    director as a question, not into the script.
 3. **Logic draft** (`work/logic-draft.md`). One plain paragraph per chapter (3–5 sentences, not in teleprompter
    form): what the viewer already knows, the one new step, why it follows. Also: every analogy, how it maps back
-   and **where it stops**; how the ending answers each hook question from a new angle; the optional "how do we
-   know" beat; the on-camera proposal table (section · content · why it suits the camera · how to film it).
+   and **where it stops**; the link between each pair of chapters, "therefore" or "but" (the "and then" test, the
+   Map); how the ending answers each hook question from a new angle; the optional "how do we know" beat; the on-camera proposal table (section · content · why it suits the camera · how to film it).
    For a short, the outline is already the spoken lines in the short's shape.
    Before sending, a **viewer read** of the draft (one subagent, the same persona, reads only the questions and the
    outline): would you really wonder this here? Where would you get lost or bored? Does the ending give you
@@ -120,6 +120,12 @@ line per chapter in script.md. If it cannot be filled in, rewrite, or move the p
   picture, an analogy or a demo; if it cannot, it goes to "Left for the blog".
 - **Experts still get value** from real data, local cases, comparisons and the limits of the simple picture: depth
   without jargon.
+- **The "and then" test, at the logic draft.** Say the link between each pair of chapters in one word. It must be
+  "therefore" (the next question follows from this answer) or a real "but" (this answer runs into something that
+  does not fit). If only "and then" or "also" fits, the chapter is an item on a list, not a step: reorder the
+  chapters so that it follows from one of them, or move it to "Left for the blog". Write the word beside each
+  chapter in the logic draft. It tests the order; it is not a word to put into the narration, where a "but" still
+  needs a real contrast (the Voice).
 - **End each chapter on the next question** (one line), so there is a reason to keep watching every 60–90 s.
 - **Close every question the hook opens**, including the implied ones, **in plain words** in the closing, so a
   viewer who remembers only the start and the end still has the answer. Explaining it in the middle is not enough.
@@ -172,6 +178,9 @@ voice are the hull; the evidence is the keel.
 - **One "how do we know?" beat per long video (optional, the director's call at the logic draft):** one or two
   lines on how it was measured, what is still an estimate, or what was once believed and then corrected. A line
   from the director's own work is the strongest version, but only when they offer it: never write one for them.
+  When the beat tells the story of the people who found it out, keep the doubt and the cost: who did not believe
+  it, or what went wrong before it worked. "They had an idea and it was right" reads like an advert. The doubt is
+  sourced like any other fact; if the sources do not record it, do not invent it.
 - **A short gives an honest limit only when leaving it out would leave a wrong belief.**
 
 ## 5 · The Voice: explaining to a friend across a table

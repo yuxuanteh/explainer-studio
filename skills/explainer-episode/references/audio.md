@@ -33,7 +33,8 @@
 - Per piece, a through-composed score: `SCORE = [(first shot, style, transition), ...]` in edl.py. Styles: mystery,
   curious, pulse, discovery, reflective, tension, investigate, epic, resolve. Transitions: `button` at chapter
   changes, `filter` for soft scene changes, `riser` at most twice, `drop` before the closing line, `ringout` into
-  the end card, `fade` otherwise. Never end on a cut-off fade.
+  the end card, `fade` otherwise. Never end on a cut-off fade. A piece with no `SCORE` (and no `MUSIC = True`
+  line) is silent: the mood loops and stings are never added on their own.
 - **Credit honestly:** "Music composed by AI (Claude) and synthesised with GeneralUser GS instruments (S. Christian
   Collins)", in the channel's language. Never "original score by <the director>".
 - It fits the cut exactly and needs no licences, and it sounds simpler than recorded music. If the director calls

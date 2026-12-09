@@ -9,8 +9,16 @@ The studio folder is the parent of this scripts/ folder. Settings come from <stu
 import os
 import re
 import shutil
+import sys
 import tomllib
 from pathlib import Path
+
+# A script whose output is piped (run by Claude, or by another script that reads it as UTF-8) crashed on the first
+# character the console's code page does not have (a Japanese or Western Windows console printing Chinese, "≈",
+# "→"). Piped output is UTF-8; a real console window is left alone: Python already writes Unicode to it.
+for _s in (sys.stdout, sys.stderr):
+    if _s is not None and hasattr(_s, "reconfigure") and not _s.isatty():
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 STUDIO = Path(__file__).resolve().parent.parent   # local, not synced: venv, models, render cache, code
 CONFIG_FILE = Path(os.environ.get("STUDIO_CONFIG", STUDIO / "studio.toml"))

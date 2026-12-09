@@ -618,7 +618,11 @@ def _mix(E, B, tl):
         i = int(max(a - 0.2, 0) * A.SR)
         j = min(i + tiled.shape[1], n)
         bed[:, i:j] += tiled[:, :j - i]
-    if not getattr(E, "MUSIC", True):              # edl.MUSIC = False: animation preview before the score is approved
+    # The programmed music (score, mood loops, stings) plays only for a piece that asks for it: one with a SCORE, or
+    # with MUSIC = True in its edl.py. A piece with no MUSIC line, no SCORE and no TRACKS is silent (the template's
+    # "No music: leave both empty"); a missing MUSIC line used to mean True, so such a piece got loops and stings.
+    old_music = getattr(E, "MUSIC", bool(getattr(E, "SCORE", None)))
+    if not old_music:                              # also edl.MUSIC = False: animation preview before the score is approved
         bed[:] = 0
     bed *= 10 ** (-9 / 20) * duck
     # library tracks (audio.md): edl.TRACKS = [(first shot, "Title"), ...] replaces the programmed
@@ -644,7 +648,7 @@ def _mix(E, B, tl):
         buf[:, i:i + k] += x[:, :k] * g
 
     stings = np.zeros((2, n), np.float32)
-    for s in (tl if legacy and getattr(E, "MUSIC", True) and not getattr(E, "VOICECUT", False) and not tracks else []):
+    for s in (tl if legacy and old_music and not getattr(E, "VOICECUT", False) and not tracks else []):
         if s["kind"] == "intro":
             place(stings, MUSIC / "intro-sting.wav", s["start"], -3)
         if s["kind"] == "card":                    # end screen: outro sting, then a soft calm bed fading out
