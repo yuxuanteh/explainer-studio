@@ -45,7 +45,8 @@ Length follows the director's measured pace (`[language] pace` in studio.toml). 
    `work/logic-draft.md`: the hook question, each chapter's question and the short's question, **in the viewer's
    own words**, with a short note of what the interview said.
 2. **Fact-check** (`fact-check.md`) into `work/references.md`. Anything that cannot be verified goes to the
-   director as a question, not into the script.
+   director as a question, not into the script. No "TODO check this" note survives into the sent script:
+   `check_script.py` fails on an open source note.
 3. **Logic draft** (`work/logic-draft.md`). One plain paragraph per chapter (3–5 sentences, not in teleprompter
    form): what the viewer already knows, the one new step, why it follows. Also: every analogy, how it maps back
    and **where it stops**; the link between each pair of chapters, "therefore" or "but" (the "and then" test, the
@@ -286,3 +287,5 @@ Per-section length and the estimated duration of the long video and the short; s
 without a comma; optional: local-language technical terms that the channel says in English (`[language]
 term_list`), American spellings (`british_spelling`). `--fix` tidies commas and spacing after hand edits (Chinese
 / Japanese scripts). Warnings are pointers to reread, not orders: the director's own wording wins.
+The one thing that fails the check (exit 1, "OPEN SOURCE NOTES"): a note such as TODO, TBC, UNVERIFIED or ❓ left
+in references.md or script.md (fact-check.md). Struck-through text does not count.

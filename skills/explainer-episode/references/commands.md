@@ -10,7 +10,7 @@ All commands: from `<studio>/scripts`, with the studio's own Python (`../.venv/S
 | New short inside a batch | `new_short.py next hollow-hill "Title" "Field" --batch` | `shorts/s<NNN>-<slug>/` |
 | New batch | `new_batch.py b02 04-rock-cycle 05-… s005-… s006-…` | `batches/b02/batch.md`, `batch.json`, `raw-inbox/` |
 | Run sheet | `new_batch.py b02 runsheet` / `new_batch.py 04-rock-cycle runsheet` | `runsheet.md` |
-| Script check | `check_script.py 04-rock-cycle [--fix]` | lengths, estimated duration, warnings |
+| Script check | `check_script.py 04-rock-cycle [--fix]` | lengths, estimated duration, warnings; exit 1 on open source notes |
 | Intake | `intake.py 04-rock-cycle` / `intake.py b02`, then `--apply` | `intake.md`, files renamed into `raw/`, transcripts in `work/noprompt/` |
 | Recording diff | `recording_diff.py 04-rock-cycle` | `work/recording-diff.md` |
 | **Build anything** | `gs_run.py <EP> voicecut` / `preview [ids]` / `final` (`--keep-cut`, `--no-anim`) | every check in order, stops at the first problem; `READY` lines name the files; logs and `timings-<mode>.json` in `render/<EP>/logs/` |
@@ -37,6 +37,7 @@ All commands: from `<studio>/scripts`, with the studio's own Python (`../.venv/S
 | Starting modules | `gs_web.py <EP> stubs` | a module in the house style for every shot without one |
 | Stills of one shot | `gs_web.py <EP> stills S05 0.5,3,7 [--guides]` | `render/<EP>/web-qa/S05/` PNGs + `sheet.png` |
 | Determinism | `gs_web.py <EP> check [ids]` | ok / NOT deterministic per shot |
+| On-screen time | `gs_web.py <EP> hold [ids]` | every `say()` cue with under 2 s left in its shot (marked photos: 3 s) |
 | Render shots | `gs_web.py <EP> render preview\|final [ids]` | `render/<EP>/videos/web/<mode>/<id>.mp4` (+ `-matte.mp4` for camera graphics) |
 | Live workspace | `gs_web.py <EP> review [ids] [--short]`, then run the printed `node … editor.mjs …` in the background | a page with the shots and their sound |
 | Motion QA | `gs_web.py <EP> qa [--short]` | technical checks + dead air, jumps, flash frames |

@@ -135,7 +135,7 @@ shorts.md (outside a batch: script stop, voice-cut stop, 480p stop; news shorts 
 | `gs_voicecut.py` | the voice cut for the stop before animation |
 | `gs_review.py` (+ `gs_edit.py`) | the review page and the editing page, http://localhost:8770 |
 | `gs_tracks.py` | music tracks fitted to the cut on bar lines (`TRACKS` in edl.py); alone, it lists the library and what was used |
-| `gs_web.py <EP> stubs \| stills \| check \| review \| render \| qa` | the animation engine: starting modules, stills of a shot, determinism, a live workspace, render, motion QA |
+| `gs_web.py <EP> stubs \| stills \| check \| hold \| review \| render \| qa` | the animation engine: starting modules, stills of a shot, determinism, on-screen time, a live workspace, render, motion QA |
 | `gs_styles.py list \| preview \| use` | the house styles: compare them side by side, choose one |
 | `qa.py`, `review_frames.py`, `check_script.py` | the self-checks before anything is sent |
 | `new_episode.py`, `new_short.py`, `new_batch.py` | folders, checklists, run sheets |

@@ -14,6 +14,8 @@ The served root is <studio>/web/ (render.mjs, editor.mjs and inspect.mjs run fro
     python gs_web.py <EP> render preview|final [ids] one MP4 per shot (+ <id>-matte.mp4 for camera CG)
     python gs_web.py <EP> stills <id> 0.5,3,7 [--guides]   PNG stills + contact sheet of one shot
     python gs_web.py <EP> check [ids]               determinism (same t in any order = identical pixels)
+    python gs_web.py <EP> hold [ids]                on-screen time: every say() cue with under 2 s left in its shot
+                                                    (3 s for a cue marked 'photo')
     python gs_web.py <EP> review [ids] [--short]    workspace page of these shots + their sound -> prints the
                                                     editor command (run it in the background, open the URL)
     python gs_web.py <EP> qa [--short]              motion-showreel inspect qa + motion on the built 480p
@@ -122,6 +124,7 @@ def scaffold(ep, kw, short=False):
 STUB_ANIM = """// {sid} · starting module in the house style (written by `gs_web.py {ep} stubs`). Replace the placeholder
 // with the real drawing: keep styleBg (the style's ground), a source note (or the word for "diagram"), and the watermark.
 // Drawing pieces of the house styles: kit/house.js. Beats: beat(S, 'name') from edl.py. {layout}
+// Timing on a word: say(S, 'words') (add 'photo' as the 4th argument when the cue brings in a photo: it needs 3 s).
 import {{ vis, text, sourceNote, watermark, theme }} from '../../../kit/gs.js';
 import {{ styleBg }} from '../../../kit/house.js';
 
@@ -380,6 +383,48 @@ def qa(E, short=False):
         raise SystemExit(1)
 
 
+HOLD_MIN = 2.0      # seconds a label or number needs on screen after its word
+HOLD_PHOTO = 3.0    # a photo needs 3 s; the shot marks it: say(S, '…', 0, 'photo')
+
+
+def hold(E, ids=()):
+    """Every say(S, '…') cue that leaves less than HOLD_MIN s (a marked photo: HOLD_PHOTO s) before its shot ends:
+    what lands on it flashes by, because the next line follows at once. Fix: show it on an earlier word of the line,
+    or keep it on screen at the start of the next shot."""
+    sync(E)
+    bad = []
+    for short in (False, True):
+        rows = shot_rows(E, ids, short=short)
+        if not rows:
+            continue
+        v = bool(short and E.SHORT_VERTICAL)
+        p = page(E, rows, "hold-short" if short else "hold", vertical=v)
+        r = subprocess.run(["node", str(Path(__file__).with_name("saylog.mjs")), str(scripts_dir()), str(p),
+                            "%dx%d" % SIZE[("preview", v)]], cwd=WEB, text=True, encoding="utf-8", errors="replace",
+                           capture_output=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            raise SystemExit("hold: page failed")
+        d = json.loads(r.stdout)
+        dur = {x["id"]: x["dur"] for x in d["shots"]}
+        seen = set()
+        for c in d["say"]:
+            k = (c["id"], c["words"], c["at"])
+            if k in seen or c["id"] not in dur:
+                continue
+            seen.add(k)
+            left = dur[c["id"]] - c["t"]
+            photo = c.get("kind") == "photo"
+            if left < (HOLD_PHOTO if photo else HOLD_MIN):
+                bad.append((c["id"], left, c["words"], photo))
+    for sid, left, w, photo in bad:
+        print(f"  {sid:5s} {left:4.1f} s left  \"{w}\"" + ("  (photo: needs 3 s)" if photo else ""))
+    print(f"on-screen time: {len(bad)} cue(s) with less than {HOLD_MIN:.0f} s (photos {HOLD_PHOTO:.0f} s) before the "
+          "shot ends" if bad
+          else "on-screen time: every cue has at least 2 s on screen, marked photos 3 s. A photo cue not marked "
+               "say(…, 'photo') is only held to 2 s: check those by eye.")
+
+
 def main():
     import gs_episode as G
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # node prints · and → (cp932 console)
@@ -405,6 +450,8 @@ def main():
         review(E, tuple(args), short="--short" in flags)
     elif cmd == "qa":
         qa(E, short="--short" in flags)
+    elif cmd == "hold":
+        hold(E, tuple(args))
     else:
         print(__doc__)
 

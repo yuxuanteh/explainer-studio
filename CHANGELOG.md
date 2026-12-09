@@ -1,6 +1,13 @@
 # Changelog
 
 ## 2.0.3 (2026-12-09)
+- New check, open source notes: `check_script.py` exits 1 with "OPEN SOURCE NOTES" while a note such as TODO, TBC,
+  TBD, UNVERIFIED (in capitals) or ❓ is left in `work/references.md` or `script.md`, and `gs_run.py` stops a
+  preview or final run on it. Close a note by deleting it or striking it through (`~~…~~`). **If your references
+  use one of these marks for something else, reword it.**
+- New check, on-screen time: `gs_web.py <EP> hold` (run by `gs_run.py` before the render, as a warning) lists every
+  `say()` cue with less than 2 s left in its shot. `say(S, words, at, 'photo')` marks a cue that brings in a
+  photo, which is held to 3 s. New file `scripts/saylog.mjs`; rules in visuals.md "On-screen time".
 - Scripts no longer crash when their output is piped on a console that is not UTF-8 (a Japanese or Western Windows
   code page printing Chinese or "≈"): `gs_env.py` sets piped output to UTF-8.
 - With `[music] mode = "score"`, a piece with no `SCORE`, no `TRACKS` and no `MUSIC` line in its edl.py is silent,

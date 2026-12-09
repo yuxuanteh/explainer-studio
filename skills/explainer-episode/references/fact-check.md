@@ -37,6 +37,14 @@ Short label – URL
 Mark each claim ✅ supported, ⚠️ supported with caveat (write the caveat), ❌ not supported (remove / rewrite).
 Anything ❌ or unfindable goes to the director as a question, not into the script.
 
+**Every fact is verified at the script stage, never later.** Before the script goes to the director, every claim,
+number, place, name and on-screen label has its source read and cited in references.md. A note such as "TODO
+check the source", "TBC" or ❓ must not survive into the sent script: close it with the source read (strike the
+note through with `~~…~~` or delete it), or take the line out. `check_script.py <EP>` exits 1 with "OPEN SOURCE
+NOTES" while such a note is left in references.md or script.md (it looks for TODO, TBC, TBD, UNVERIFIED in
+capitals, ❓, and the usual Chinese notes such as 待查), and `gs_run.py` stops a preview or final run on it. Later
+steps re-check pictures and wording; they are not where facts get verified.
+
 ## On screen and in the description
 - Every shot showing a fact, number, map or data gets `gs.source_note("Source: …")` (top-right, left of the
   watermark). Diagrams that are not real events say so ("schematic, not a real event").

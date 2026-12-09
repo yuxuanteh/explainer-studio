@@ -1,6 +1,9 @@
-"""Check an episode script (script.md): length, estimated duration, subtitle-friendly sentences.
+"""Check an episode script (script.md): length, estimated duration, subtitle-friendly sentences, open source notes.
 
     python check_script.py <EPISODE>
+
+Exits 1 with "OPEN SOURCE NOTES" while a note such as TODO, TBC, UNVERIFIED or ❓ is left in work/references.md or
+script.md: every fact is verified before the script is sent. gs_run.py stops a preview or final run on it.
 
 Reads the teleprompter blocks (the ``` fenced blocks: the long video, then the short). Lines starting with a shot id (S01, C1 ...) start a
 section; following indented lines belong to it. Estimates duration from the presenter's measured pace ([language] pace in studio.toml).
@@ -165,6 +168,33 @@ def main():
         print("\nsubtitle / style warnings:")
         for w in warnings:
             print("  -", w)
+    still_open = open_notes(ep)
+    if still_open:
+        print("\nOPEN SOURCE NOTES - the script cannot go to the director until each is closed with the source read, "
+              "or the line is taken out of the script:")
+        for w in still_open:
+            print("  -", w)
+        raise SystemExit(1)
+    print("\nsource notes: none open")
+
+
+# A note like "TODO check the source" or "待查" left in references.md or script.md means a fact went into the script
+# unverified. Struck-through text (~~...~~) is closed. English marks are matched in capitals only, so the ordinary
+# words "to do" or "unverified" in a sentence do not stop a run.
+OPEN_NOTE = re.compile(r"TODO|TBC|TBD|UNVERIFIED|❓|写台本前|录音前|待确认|待查|未确认|补来源|再确认|要确认")
+
+
+def open_notes(ep):
+    out = []
+    for name in ("work/references.md", "script.md"):
+        f = gs_env.ep_dir(ep) / name
+        if not f.exists():
+            continue
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            bare = re.sub(r"~~.*?~~", "", line)
+            if OPEN_NOTE.search(bare):
+                out.append(f"{name}:{i}: {bare.strip()[:110]}")
+    return out
 
 
 if __name__ == "__main__":

@@ -2,8 +2,9 @@
 mistake never costs a render and no check depends on being remembered.
 
     python gs_run.py <EPISODE> voicecut            automatic cut -> cuts in silence -> voice cut(s) for the review page
-    python gs_run.py <EPISODE> preview [ids...]    480p: script check, cuts, shot modules, determinism, render (only
-                                                   the named shots, or all), build long + short, motion QA, QA report
+    python gs_run.py <EPISODE> preview [ids...]    480p: script check (open source notes stop the run), cuts, shot
+                                                   modules, determinism, on-screen time, render (only the named
+                                                   shots, or all), build long + short, motion QA, QA report
     python gs_run.py <EPISODE> final               1080p master + short + subtitle files
     options: --keep-cut   do not rerun gs_cut.py (it is rerun by default; the director's edit.json always survives)
              --no-anim    preview / final without the animation engine: plain cards where animation would go
@@ -140,9 +141,17 @@ def main():
             ready.append(R.step("voice cut (short)", ["gs_voicecut.py", ep, "short"], "voicecut").strip().splitlines()[-1])
     else:
         out = R.step("script check", ["check_script.py", ep], "script", must=False)
+        # an unverified fact must not reach a render: other script warnings stay warnings, open source notes end the run
+        if "OPEN SOURCE NOTES" in out:
+            say("FAILED script check: open source notes in references.md / script.md. Close each with the source "
+                "read, or take the line out, then run again.")
+            sys.exit(1)
         if not G.NO_ANIM:
             R.step("shot modules", ["gs_web.py", ep, "stubs"], "stubs")
             R.step("determinism", ["gs_web.py", ep, "check", *ids], "determinism", fail_if=("NOT deterministic",))
+            # anything that lands with under 2 s left in its shot (a photo: 3 s) flashes by; a warning, not a stop
+            out = R.step("on-screen time", ["gs_web.py", ep, "hold", *ids], "determinism", must=False, fail_if=("s left",))
+            say("  " + out.strip().splitlines()[-1] if out.strip() else "")
         R.step(f"render {mode}", ["gs_episode.py", ep, "render", mode, *ids], "final-render" if mode == "final" else "render")
         if has_long:
             ready.append(R.step(f"build {mode}", ["gs_episode.py", ep, "build", mode], "build").strip().splitlines()[-1])

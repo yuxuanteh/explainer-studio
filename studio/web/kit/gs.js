@@ -41,13 +41,17 @@ export function vis(t, tIn, d = 0.4, tOut = null, dOut = 0.25) {
 }
 /** Shot-local time when `words` are spoken: found in the shot's subtitles (S.cues = [a, b, text], the director's
  *  corrected subtitles) and placed by character position inside that subtitle; at = 0 start of the words, 1 their end.
- *  Fails loudly, so a typo is caught on render. */
-export function say(S, words, at = 0) {
+ *  Fails loudly, so a typo is caught on render.
+ *  Every call is logged in globalThis.GS_SAY for the on-screen-time check (gs_web.py hold). kind = 'photo' marks a
+ *  cue that brings in a photo, which needs 3 s on screen where a label or number needs 2 s:
+ *  say(S, 'limestone', 0, 'photo'). It changes nothing in the returned time. */
+export function say(S, words, at = 0, kind = 'label') {
   const clean = s => s.replace(/[\s,，.。!！?？;；:：、"“”'‘’/()（）]/g, '').toLowerCase();
   const w = clean(words);
+  const log = t => { (globalThis.GS_SAY ||= []).push({ id: S.id, words, at, kind, t: +t.toFixed(3) }); return t; };
   for (const [a, b, line] of S.cues || []) {
     const z = clean(line), i = z.indexOf(w);
-    if (i >= 0) return a + (b - a) * (i + at * w.length) / Math.max(1, z.length);
+    if (i >= 0) return log(a + (b - a) * (i + at * w.length) / Math.max(1, z.length));
   }
   throw new Error(`${S.id}: "${words}" is not in this shot's subtitles (${(S.cues || []).map(c => c[2]).join(' | ')})`);
 }

@@ -38,6 +38,16 @@ licence).
 Short. A term in the language `CHANNEL.md` says terms are shown in; a second language may appear once, small.
 Never mix scripts in one string when the label font lacks the glyphs (`mixed()` draws the two parts side by side).
 
+## On-screen time
+A shot ends just after its last word and the next line follows at once, so anything that lands on a shot's last
+words flashes by. A thing comes in on its **first** mention (the earliest word of the line that names it), not the
+last. A photo stays at least 3 s, a label or number at least 2 s. `gs_run.py` lists every `say()` cue with less
+time left in its shot ("on-screen time", also `gs_web.py <EP> hold [ids]`): fix them all before the 480p goes out,
+by bringing the thing in on an earlier word that still names it, or by keeping it on screen at the start of the
+next shot. **Mark every cue that brings in a photo**: `say(S, 'words', 0, 'photo')`, so the check holds it to 3 s;
+an unmarked photo cue is only held to 2 s and has to be checked by eye. A pause in the narration is the director's
+call, never added without asking.
+
 ## Camera shots with CG
 Graphics over a camera shot are drawn on a transparent canvas (`web/ep/<EP>/cam/<id>.js`): never a background.
 Look at a frame first (`gs_web.py <EP> review <id>` puts a still of the clip behind the graphics). The name tag
@@ -60,7 +70,7 @@ pixels, `S.u` scales them. **Rules: the picture depends on `t` only.** No `Math.
 `requestAnimationFrame`, CSS animation, or state kept between frames; seeded noise from `motion.js`.
 
 Kit pieces (`gs.js`): `theme()`, `text`, `title`, `kicker`, `label`, `chip`, `mixed`, `rect`, `image`, `vis(t, in,
-d, out)`, `ramp`, `say(S, words)`, `beat(S, name)`, `nameTag`, `sourceNote`, `watermark`, `chapterCard`,
+d, out)`, `ramp`, `say(S, words, at, kind)`, `beat(S, name)`, `nameTag`, `sourceNote`, `watermark`, `chapterCard`,
 `endCard`, `bg`. Drawing pieces (`house.js`): `styleBg`, `line` (can draw itself on), `fill`, `arrow`, `dot`,
 `note`, `photo`, `inside`. `web/kit/demo.js` is a short worked example.
 
@@ -71,7 +81,7 @@ Workflow for step 5:
 3. Draw the shots. `gs_web.py <EP> stills <id> 0.5,3,7 [--guides]` gives stills and a contact sheet of one shot
    (`--guides` paints the subtitle band red). `gs_web.py <EP> review [ids] [--short]` prints a command that opens a
    live workspace with the shots and their sound.
-4. `gs_run.py <EP> preview [ids]`: determinism, render, build, motion QA (dead air, sudden jumps, flash frames),
+4. `gs_run.py <EP> preview [ids]`: determinism, on-screen time, render, build, motion QA (dead air, sudden jumps, flash frames),
    the QA report and the review sheets in `<studio>/render/<EP>/review/`.
 5. Read the motion-showreel skill for the craft of motion (easing, staging, timing).
 
